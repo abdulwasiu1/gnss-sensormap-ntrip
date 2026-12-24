@@ -1,0 +1,13 @@
+/build/
+/downloads/
+*.rtcm3
+*.dat
+*.log
+*.csv
+*.exe
+*.zip
+*.pfx
+*.pem
+.env*
+.vs/
+__pycache__/

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GNSS CORS SensorMap Tool Kit</title>
+  <link rel="icon" type="image/png" href="../icons/icon32.png">
+  <link rel="stylesheet" href="../lib/leaflet/leaflet.css">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../lib/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="viewer.css">
+  <link rel="stylesheet" href="../lib/leaflet-draw/leaflet.draw-src.css">
+  <link rel="stylesheet" href="upgrade.css">
+</head>
+<body>
+  <a class="skip-link" href="#panel-area">Skip to the panels</a>
+
+  <header class="top">
+    <div class="brand">
+      <img class="brand-mark" src="../icons/icon48.png" alt="" width="30" height="30">
+      <div class="brand-text">
+        <h1>GNSS CORS SensorMap Tool Kit <small>v0.8.0</small></h1>
+        <select id="network" class="input" aria-label="Source network"></select>
+        <p id="hdr-meta" class="meta" aria-live="polite">Loading</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-scan" type="button" class="btn quiet">Scan page again</button>
+      <a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="../ntrip/index.html">NTRIP</a>
+      <button id="btn-add" type="button" class="btn">Add data</button>
+      <button id="btn-export" type="button" class="btn primary">Export</button>
+    </div>
+  </header>
+
+  <section id="tape" class="tape" aria-label="Network health"></section>
+
+  <div class="work">
+    <section class="mapwrap" aria-label="Map">
+      <div id="map" aria-label="Station map"></div>
+      <div class="map-bar" role="toolbar" aria-label="Map options">
+        <div id="basemap" class="seg" role="radiogroup" aria-label="Basemap"></div>
+        <button id="btn-labels" type="button" class="chip-btn" aria-pressed="false">Station names</button>
+        <button id="btn-fit" type="button" class="chip-btn">Fit to stations</button>
+      </div>
+      <div id="selection-summary" class="selection-summary" hidden aria-label="Selected features"></div>
+      <div id="empty" class="empty-card" hidden>
+        <span class="eyebrow">YOUR GEOSPATIAL WORKSPACE</span>
+        <h2>From network health to a field-ready map</h2>
+        <p>The Toolkit captures a compatible SensorMap after you enable that site from the extension popup. It does not contact the site by itself.</p>
+        <ol>
+          <li><strong>Connect a network.</strong> Open a SensorMap, then choose Enable capture in the extension popup.</li>
+          <li><strong>Explore the evidence.</strong> Inspect station health and add your own project data.</li>
+          <li><strong>Plan and share.</strong> Select points, measure coverage and export your map.</li>
+        </ol>
+        <div class="btnrow">
+          <button id="empty-open" type="button" class="btn primary">Open the Sensor Map page</button>
+          <button id="empty-scan" type="button" class="btn">Scan page again</button>
+          <button id="empty-add" type="button" class="btn">Add data</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="panel-area" class="side" aria-label="Details">
+      <div class="tabs" role="tablist" aria-label="Panels">
+<button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="false">Overview</button>
+<button type="button" role="tab" id="tab-stations" aria-controls="panel-stations" aria-selected="false">Stations</button>
+<button type="button" role="tab" id="tab-health" aria-controls="panel-health" aria-selected="false">Health</button>
+<button type="button" role="tab" id="tab-layers" aria-controls="panel-layers" aria-selected="false">Layers</button>
+<button type="button" role="tab" id="tab-tools" aria-controls="panel-tools" aria-selected="false">Tools</button>
+<button type="button" role="tab" id="tab-export" aria-controls="panel-export" aria-selected="false">Export</button>
+      </div>
+<div id="panel-overview" class="panel" role="tabpanel" aria-labelledby="tab-overview" hidden></div>
+<div id="panel-stations" class="panel" role="tabpanel" aria-labelledby="tab-stations" hidden></div>
+<div id="panel-health" class="panel" role="tabpanel" aria-labelledby="tab-health" hidden></div>
+<div id="panel-layers" class="panel" role="tabpanel" aria-labelledby="tab-layers" hidden></div>
+<div id="panel-tools" class="panel" role="tabpanel" aria-labelledby="tab-tools" hidden></div>
+<div id="panel-export" class="panel" role="tabpanel" aria-labelledby="tab-export" hidden></div>
+    </aside>
+  </div>
+
+  <div id="drop" class="drop" hidden>
+    <div class="drop-card">
+      <strong>Drop files to add them to the map</strong>
+      <span>CSV, Excel, GeoJSON, KML, KMZ or shapefile ZIP</span>
+    </div>
+  </div>
+  <input id="file" type="file" multiple hidden accept=".csv,.tsv,.txt,.xlsx,.xlsm,.json,.geojson,.kml,.kmz,.zip,.shp,.dwg,.dxf">
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../lib/leaflet/leaflet-src.js"></script>
+  <script src="../core/site.js"></script>
+  <script src="../core/spatial.js"></script>
+  <script src="../core/util.js"></script>
+  <script src="../core/geo.js"></script>
+  <script src="../core/csv.js"></script>
+  <script src="../core/zip.js"></script>
+  <script src="../core/xlsx.js"></script>
+  <script src="../core/shapefile.js"></script>
+  <script src="../core/extract.js"></script>
+  <script src="../core/health.js"></script>
+  <script src="../core/store.js"></script>
+  <script src="../core/layers.js"></script>
+  <script src="../core/layerdb.js"></script>
+  <script src="../core/export.js"></script>
+  <script src="../lib/leaflet-draw/leaflet.draw-src.js"></script>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

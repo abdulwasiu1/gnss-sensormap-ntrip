@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NTRIP • GNSS CORS SensorMap</title>
+  <link rel="icon" href="../icons/icon32.png">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="quality.css">
+</head>
+<body>
+<header><div class="bar"><img src="../icons/icon48.png" width="32" height="32" alt="">
+  <strong>SensorMap <span>/ NTRIP</span></strong>
+  <a href="../viewer/viewer.html" class="back">Station map ↗</a>
+  <span id="clock">UTC</span></div></header>
+<main>
+  <div class="bar title">
+    <div><h1>Correction quality</h1><p id="source">NTRIP 2 · Plain TCP · First GGA after acceptance</p></div>
+    <nav>
+      <button class="btn" id="demo">Explore sample data</button>
+      <button class="btn" id="settings" hidden>Connection settings</button>
+      <button class="btn primary" id="connect">Connect companion</button>
+      <button class="btn primary" id="toggle" hidden>Start monitoring</button>
+    </nav>
+  </div>
+  <div id="status" role="status">Connect to the Windows companion or explore a simulated day.</div>
+  <section id="position" hidden><div id="picked"></div><button class="btn" id="apply">Review position in Windows</button></section>
+  <section id="welcome">
+    <div><h2>Set up live monitoring</h2>
+      <ol>
+        <li>Download the Windows companion and run the installer. Open GNSS NTRIP Companion from Start.</li>
+        <li>Enter your caster, mountpoint and test location there. Review the warning and select <b>Save &amp; start</b>.</li>
+        <li>Choose <b>Connect companion</b> here and allow communication with the Windows app.</li>
+      </ol>
+      <a class="btn primary" href="https://github.com/abdulwasiu1/gnss-sensormap-ntrip/releases/latest/download/GNSS-NTRIP-Companion-Setup.exe" target="_blank" rel="noopener noreferrer">Download for Windows</a>
+      <a href="https://github.com/abdulwasiu1/gnss-sensormap-ntrip" target="_blank" rel="noopener noreferrer">Source &amp; verification</a>
+    </div>
+    <aside><h2>Before you connect</h2>
+      <p>Use a dedicated test account on a trusted network. Plain TCP exposes your login, test position and stream to anyone able to inspect the connection.</p>
+      <p>Credentials stay in the Windows app until sent to your caster. No API key or cloud monitoring service is needed.</p>
+      <p>Right-click the station map to choose a test position.</p>
+    </aside>
+  </section>
+  <div id="dashboard" hidden>
+    <section id="metrics"></section>
+    <section class="plots">
+      <div class="bar">
+        <h2>RTCM stream</h2>
+        <nav id="ranges" aria-label="Time window">
+          <button data-span="120">2 min</button><button data-span="300">5 min</button><button data-span="900">15 min</button>
+          <button data-span="3600">1 h</button><button data-span="21600">6 h</button><button data-span="86400">24 h</button>
+        </nav>
+        <button id="freeze">Freeze</button>
+      </div>
+      <div class="bar dates"><span id="range"></span><nav id="zoom" hidden>
+        <button id="earlier">← 5 min</button><button id="wider">Back to overview</button><button id="later">5 min →</button>
+      </nav></div>
+      <div id="totals"></div>
+      <div class="key"><b>Payload · B/s</b><span>● Incoming</span><span>◆ GGA sent</span><span>▏ CRC errors</span></div>
+      <canvas id="volume" aria-label="Incoming payload bytes per second"></canvas>
+      <div class="key states">Stream status <span>● Streaming</span><span>● Degraded</span><span>● No observations / offline</span><span>● Connecting</span><span>□ Unmonitored</span></div>
+      <div class="two">
+        <div><div class="key"><b>Frames / s</b><span>● Valid</span><span>● Observations</span></div><canvas id="frames" aria-label="Valid and observation frame rate"></canvas></div>
+        <div><div class="key"><b>GPS epoch lag · s</b><span>● At arrival</span></div><canvas id="delay" aria-label="GPS epoch lag"></canvas></div>
+      </div>
+      <div id="inspect">Move across a chart to inspect readings. Select a point to zoom to five minutes.</div>
+    </section>
+    <section><div class="bar"><h2>Stream availability</h2><small>Streaming seconds ÷ monitored seconds</small></div><div id="availability"></div></section>
+    <div class="two">
+      <section><h2>RTCM messages</h2><div id="alerts" role="status"></div>
+        <table><thead><tr><th>Type</th><th>Content</th><th>Frames</th><th>Last UTC</th></tr></thead><tbody id="types"></tbody></table>
+      </section>
+      <section><h2>Stream session</h2><dl id="session"></dl></section>
+    </div>
+    <section><div class="bar"><h2>Connection events</h2><nav><button id="save">Save RTCM sample</button><button id="folder">Recording folder</button><button id="csv">Export period CSV</button><button id="gga">GGA times CSV</button></nav></div><dl id="events"></dl></section>
+    <footer>All times UTC · The charts use complete seconds. Recorded gaps exclude paused and missing time. GPS timing depends on the Windows clock and configured GPS–UTC offset.</footer>
+  </div>
+</main>
+<script src="series.js"></script>
+<script src="quality.js"></script>
+</body></html>

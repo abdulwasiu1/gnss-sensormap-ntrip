@@ -1,0 +1,41 @@
+/* GNSS CORS SenserMap Tool Kit toolbar popup. Colour tokens, fonts, buttons and the health glyphs come from ../shared/base.css. */
+
+html { background: var(--bg); }
+body { width: 360px; margin: 0; padding: 14px 14px 12px; background: var(--bg); color: var(--ink); font: 400 14px/1.4 var(--font); -webkit-font-smoothing: antialiased; }
+
+.pop-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.pop-head img { width: 34px; height: 34px; border-radius: 8px; flex: none; }
+.pop-head h1 { font-size: 19px; line-height: 1.1; }
+.pop-head .sub { margin: 2px 0 0; color: var(--ink-3); font-size: 13px; }
+
+.share { display: flex; gap: 2px; height: 10px; margin: 0 0 10px; }
+.share span { flex: 1 1 0; min-width: 4px; background: var(--c); border-radius: 2px; }
+
+.plates { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pplate {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 9px; align-items: center; text-align: left;
+  padding: 8px 10px; min-height: 56px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); cursor: pointer;
+}
+.pplate:hover:not(:disabled) { border-color: var(--c-ink); background: var(--c-tint); }
+.pplate:disabled { cursor: default; opacity: .6; }
+.pplate .glyph { grid-row: 1 / span 2; }
+.pplate .num { font: 600 24px/1 var(--font-cond); font-variant-numeric: tabular-nums; }
+.pplate .lbl { color: var(--ink-2); font-size: 13px; line-height: 1.2; }
+
+.pop-note { margin: 12px 0 0; padding: 8px 10px; border-radius: 0 6px 6px 0; border-left: 3px solid var(--latency); background: var(--latency-tint); font-size: 13px; }
+.pop-note.info { border-left-color: var(--ink-3); background: var(--wash); }
+.pop-note p { margin: 0; }
+
+.empty-pop h2 { font-size: 18px; margin: 0 0 4px; }
+.empty-pop p { color: var(--ink-2); margin: 0 0 10px; }
+
+.pop-actions { display: grid; gap: 8px; margin-top: 12px; }
+.pop-actions .btn { width: 100%; }
+.pop-actions .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.pop-export { margin-top: 12px; }
+.pop-export h2 { font: 500 13px var(--font); color: var(--ink-2); margin: 0 0 6px; }
+.pop-export .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.pop-export .btn { padding: 5px 4px; min-height: 34px; font-size: 13px; }
+
+.pop-foot { margin: 12px 0 0; color: var(--ink-3); font-size: 12px; line-height: 1.35; }

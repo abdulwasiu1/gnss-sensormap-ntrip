@@ -1,0 +1,77 @@
+@font-face { font-family: "Readex Pro"; font-weight: 160 700; font-style: normal; font-display: swap; src: url("../fonts/ReadexPro.ttf") format("truetype"); }
+/* GNSS CORS SenserMap Tool Kit: shared tokens, fonts, buttons and health glyphs (used by the viewer and the toolbar popup).
+ * Status colours were checked for lightness, chroma, colour-blind separation and contrast on the page surface.
+ * The amber fill is below 3:1 on white, so every status also has a shape, a text label and (on the tape) a bar height. */
+
+
+:root {
+  color-scheme: light;
+  --bg: #F9FAF9;
+  --surface: #FFFFFF;
+  --wash: #F2F5F4;
+  --ink: #14272A;
+  --ink-2: #44575A;
+  --ink-3: #5B6C6F;
+  --line: #DDE4E3;
+  --line-2: #C9D3D2;
+  --brand: #0F3A3F;
+  --brand-2: #174D54;
+  --link: #0A5BC4;
+  --focus: #1983FB;
+
+  --active: #00A086;     --active-ink: #006B58;   --active-tint: #E3F4F1;
+  --latency: #EDA100;    --latency-ink: #8A5C00;  --latency-tint: #FDF3DB;
+  --inactive: #D03B3B;   --inactive-ink: #B3261E; --inactive-tint: #FBE8E7;
+  --unknown: #8A9697;    --unknown-ink: #5B6C6F;  --unknown-tint: #EEF1F1;
+
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(20, 39, 42, .07), 0 6px 18px rgba(20, 39, 42, .09);
+  --font: "Readex Pro", "Segoe UI", Tahoma, "Noto Sans Arabic", system-ui, sans-serif;
+  --font-cond: "Readex Pro", "Segoe UI", Tahoma, "Noto Sans Arabic", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+h1, h2, h3 { margin: 0; font-family: var(--font-cond); font-weight: 600; }
+p { margin: 0 0 8px; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.muted { color: var(--ink-3); }
+.help { color: var(--ink-3); font-size: 13px; margin: 6px 0; }
+.link { background: none; border: 0; padding: 0; color: var(--link); text-decoration: underline; cursor: pointer; font: inherit; }
+.note { background: var(--latency-tint); border-left: 3px solid var(--latency); border-radius: 0 6px 6px 0; padding: 8px 10px; font-size: 13px; margin: 8px 0; }
+.error { background: var(--inactive-tint); color: var(--inactive-ink); border-radius: 6px; padding: 8px 10px; font-size: 14px; margin: 8px 0; }
+
+/* Health colours as variables on anything carrying a category class */
+.c-active { --c: var(--active); --c-ink: var(--active-ink); --c-tint: var(--active-tint); }
+.c-latency { --c: var(--latency); --c-ink: var(--latency-ink); --c-tint: var(--latency-tint); }
+.c-inactive { --c: var(--inactive); --c-ink: var(--inactive-ink); --c-tint: var(--inactive-tint); }
+.c-unknown { --c: var(--unknown); --c-ink: var(--unknown-ink); --c-tint: var(--unknown-tint); }
+
+/* ------------------------------------------------------------------ glyphs */
+.glyph { display: inline-flex; flex: none; }
+.glyph svg { display: block; overflow: visible; }
+.glyph svg > * { stroke-linejoin: round; stroke-width: 1.5; }
+.glyph-active svg > * { fill: var(--active); stroke: #00574A; }
+.glyph-latency svg > * { fill: var(--latency); stroke: #7A5200; }
+.glyph-inactive svg > * { fill: var(--inactive); stroke: #8E1E1E; }
+.glyph-unknown svg > * { fill: #fff; stroke: var(--unknown); stroke-width: 2.6; }
+
+/* ------------------------------------------------------------------ buttons and fields */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 38px; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+  font: 500 14px/1.2 var(--font); border: 1px solid var(--line-2); background: var(--surface); color: var(--ink);
+}
+.btn:hover { background: var(--wash); border-color: var(--ink-3); }
+.btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn.primary:hover { background: var(--brand-2); border-color: var(--brand-2); }
+.btn.quiet { background: transparent; border-color: transparent; color: var(--ink-2); }
+.btn.quiet:hover { background: var(--wash); }
+.btn.small { min-height: 32px; padding: 5px 10px; font-size: 13px; }
+.btn.danger { color: var(--inactive-ink); border-color: #E3B5B2; }
+.btn.danger:hover { background: var(--inactive-tint); border-color: var(--inactive-ink); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn.more { width: 100%; margin-top: 8px; }
+.btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }

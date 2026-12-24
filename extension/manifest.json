@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "GNSS CORS SensorMap Tool Kit",
+  "short_name": "GNSS CORS",
+  "version": "0.8.0",
+  "description": "Map GNSS stations, export GIS data and check NTRIP correction quality with an optional Windows companion.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "GNSS CORS SensorMap Tool Kit",
+    "default_popup": "panel/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "optional_permissions": ["nativeMessaging"],
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "scripting",
+    "activeTab"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ]
+}
